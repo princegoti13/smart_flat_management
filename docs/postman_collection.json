@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Smart Flat Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete REST API collection for Main President, Wing President, and Flat Member modules."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health & Auth",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"president@greenvalley.demo\",\"password\":\"\"}" }
+          }
+        },
+        { "name": "Current User Profile", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } }
+      ]
+    },
+    {
+      "name": "Society, Wings & Flats",
+      "item": [
+        { "name": "Get Current Society", "request": { "method": "GET", "url": "{{baseUrl}}/societies/current", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } },
+        { "name": "List Wings", "request": { "method": "GET", "url": "{{baseUrl}}/wings", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } },
+        { "name": "List Flats", "request": { "method": "GET", "url": "{{baseUrl}}/flats", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } }
+      ]
+    },
+    {
+      "name": "Finance & Maintenance",
+      "item": [
+        { "name": "List Invoices", "request": { "method": "GET", "url": "{{baseUrl}}/invoices", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } },
+        { "name": "List Expenses", "request": { "method": "GET", "url": "{{baseUrl}}/expenses", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } },
+        { "name": "Dashboard Analytics", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/dashboard", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } }
+      ]
+    },
+    {
+      "name": "AI & Operations",
+      "item": [
+        {
+          "name": "Ask AI Assistant",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/ai/assistant",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"question\":\"How much maintenance is pending?\",\"language\":\"en\"}" }
+          }
+        },
+        { "name": "List Complaints", "request": { "method": "GET", "url": "{{baseUrl}}/complaints", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } },
+        { "name": "List Workers", "request": { "method": "GET", "url": "{{baseUrl}}/workers", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] } }
+      ]
+    }
+  ]
+}

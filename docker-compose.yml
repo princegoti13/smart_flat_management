@@ -1,0 +1,54 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:8.0
+    container_name: sfm_mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: sfm_server
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./server/.env
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/smart_flat_management
+      - AI_SERVICE_URL=http://ai-service:8000
+    volumes:
+      - uploads_data:/app/uploads
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: sfm_client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "80:80"
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: sfm_ai_service
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  mongo_data:
+  uploads_data:
